@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.web.WebView?>
+
+<AnchorPane fx:id="rootPane" prefHeight="416.0" prefWidth="401.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.summative.AIanswerController">
+   <children>
+      <ImageView fitHeight="469.0" fitWidth="473.0" preserveRatio="true">
+         <image>
+            <Image url="@water_bg.jpeg" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="410.0" fitWidth="422.0" layoutX="23.0" layoutY="24.0">
+         <image>
+            <Image url="@80%25opacity.png" />
+         </image>
+      </ImageView>
+      <WebView fx:id="answer" layoutX="47.0" layoutY="46.0" prefHeight="366.0" prefWidth="378.0" stylesheets="@webview.css" />
+      <ImageView fx:id="close_button" fitHeight="34.0" fitWidth="35.0" layoutX="435.0" layoutY="2.0" onMouseClicked="#close" preserveRatio="true">
+         <image>
+            <Image url="@new_close_button.png" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>

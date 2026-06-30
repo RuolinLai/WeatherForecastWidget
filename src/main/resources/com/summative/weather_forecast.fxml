@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="690.0" prefWidth="420.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.summative.weatherForecastController">
+   <children>
+      <ImageView fx:id="background" fitHeight="260.0" fitWidth="420.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="13.0" AnchorPane.topAnchor="0.0">
+         <image>
+            <Image url="@sunny_bg.gif" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="236.0" fitWidth="420.0">
+         <image>
+            <Image url="@frame.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="61.0" fitWidth="227.0" layoutX="190.0" layoutY="170.0">
+         <image>
+            <Image url="@temperature_bg.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="90.0" fitWidth="177.0" layoutX="6.0" layoutY="140.0">
+         <image>
+            <Image url="@temperature_bg.png" />
+         </image>
+      </ImageView>
+      <ScrollPane fx:id="scrollPane" layoutY="219.0" prefHeight="324.0" prefWidth="420.0" style="-fx-background-color: transparent;" styleClass="body" stylesheets="@weather_forecast_bg.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+         <content>
+            <VBox fx:id="dailyWeatherContainer" prefHeight="336.0" prefWidth="404.0">
+               <children>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+      <ScrollPane layoutY="236.0" prefHeight="131.0" prefWidth="419.0" style="-fx-background-color: transparent;" styleClass="body" stylesheets="@weather_forecast_bg.css">
+         <content>
+            <HBox fx:id="hourlyWeatherContainer" prefHeight="107.0" prefWidth="424.0">
+               <children>
+               </children>
+            </HBox>
+         </content>
+      </ScrollPane>
+      <HBox layoutX="14.0" layoutY="134.0" prefHeight="102.0" prefWidth="405.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="1.0">
+         <children>
+            <AnchorPane prefHeight="100.0" prefWidth="136.0">
+               <children>
+                  <Label fx:id="mainTemp" alignment="CENTER" layoutX="-4.0" prefHeight="90.0" prefWidth="169.0" text="88.8°C" wrapText="true">
+                     <font>
+                        <Font name="Ink Free" size="50.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            <AnchorPane prefHeight="100.0" prefWidth="136.0">
+               <children>
+                  <Label fx:id="apparentTemp" layoutX="29.0" layoutY="43.0" prefHeight="41.0" prefWidth="213.0" text="feel like: 27°C" wrapText="true">
+                     <font>
+                        <Font name="Ink Free" size="30.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+         </children>
+      </HBox>
+      <ImageView fx:id="close_button" fitHeight="61.0" fitWidth="52.0" layoutX="365.0" onMouseClicked="#close" preserveRatio="true">
+         <image>
+            <Image url="@cancel.png" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>

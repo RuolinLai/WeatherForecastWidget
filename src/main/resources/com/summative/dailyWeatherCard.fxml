@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<fx:root fx:id="dailyWeatherCard" prefHeight="73.0" prefWidth="404.0" type="AnchorPane" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+    <ImageView fitHeight="52.0" fitWidth="296.0" layoutY="3.0" preserveRatio="true">
+        <image>
+            <Image url="@cat_frame.png" />
+        </image>
+    </ImageView>
+    <Label fx:id="date" alignment="CENTER" layoutX="14.0" layoutY="31.0" prefHeight="33.0" prefWidth="76.0" text="88/88">
+        <font>
+            <Font name="Ink Free" size="21.0" />
+        </font>
+    </Label>
+    <Label layoutX="332.0" layoutY="23.0">
+        <font>
+            <Font name="Ink Free" size="12.10084056854248" />
+        </font>
+    </Label>
+    <Label fx:id="temperature" alignment="CENTER" layoutX="266.0" layoutY="30.0" prefHeight="33.0" prefWidth="136.0" text="88.8°/88.8°">
+        <font>
+            <Font name="Ink Free" size="21.0" />
+        </font>
+    </Label>
+    <Label fx:id="weather" alignment="CENTER" layoutX="151.0" layoutY="29.0" prefHeight="33.0" prefWidth="76.0" text="cloudy">
+        <font>
+            <Font name="Ink Free" size="25.0" />
+        </font>
+    </Label>
+    </children>
+</fx:root>
