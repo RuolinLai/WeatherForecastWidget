@@ -1,4 +1,4 @@
-# CutestWeatherForecast 🌤️
+# CutestWeatherForecast
 
 A cute desktop weather pet for Windows. A little character sits on your desktop and changes with the weather outside: sunny, cloudy, rainy or snowy, each with its own animation and background sound. Click the pet to see the detailed forecast, or ask an AI about the weather.
 
