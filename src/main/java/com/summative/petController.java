@@ -9,6 +9,7 @@ import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
@@ -107,6 +108,7 @@ public class petController {
         MenuItem changeLocationItem = new MenuItem("Change location");
         MenuItem closeItem = new MenuItem("Exit the program");
         MenuItem askAI = new MenuItem("Ask AI");
+        MenuItem setApiKeyItem = new MenuItem("Set Groq API key");
 
         
         //----refresh----------
@@ -211,7 +213,35 @@ public class petController {
 
         });
 
-        contextMenu.getItems().addAll(refreshItem, adjustVolume,changeLocationItem , askAI, closeItem);
+        //----------set groq api key-----------
+        setApiKeyItem.setOnAction(e -> {
+            Dialog<ButtonType> dialog = new Dialog<>();
+            dialog.setTitle("Set Groq API key");
+            dialog.setHeaderText("Paste your Groq API key (starts with gsk_).\nGet one for free at console.groq.com/keys");
+
+            //---make the dialog window always on top-------------
+            javafx.stage.Window ownerWindow = rootPane.getScene().getWindow();
+            dialog.initOwner(ownerWindow);
+
+            //---PasswordField hides the key while typing---
+            PasswordField keyField = new PasswordField();
+            keyField.setPromptText("gsk_...");
+            keyField.setPrefWidth(320);
+            keyField.setText(AiService.getApiKey());
+
+            Label status = new Label(AiService.hasApiKey() ? "A key is already saved." : "No key saved yet.");
+
+            VBox box = new VBox(10, keyField, status);
+            dialog.getDialogPane().setContent(box);
+            dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+            Optional<ButtonType> result = dialog.showAndWait();
+            if (result.isPresent() && result.get() == ButtonType.OK) {
+                AiService.setApiKey(keyField.getText());
+            }
+        });
+
+        contextMenu.getItems().addAll(refreshItem, adjustVolume,changeLocationItem , askAI, setApiKeyItem, closeItem);
 
         rootPane.setOnContextMenuRequested(e -> {
             contextMenu.show(rootPane, e.getScreenX(), e.getScreenY());
